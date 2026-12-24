@@ -1,11 +1,9 @@
-<div align="center">
+# ApniDukan — Aapki Dukaan, Aapka AI Assistant.
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Voice-first multilingual AI assistant for Indian kirana shops and small retailers.
 
-  <h1>Built with AI Studio</h2>
+- **Android App (`/app`)**: Native Kotlin + Jetpack Compose + Material 3 (strict premium **Yellow `#FFC928` & White `#FFFFFF`** light theme — zero dark mode). Runs out of the box in Local Mode (Room + DataStore + live Gemini via Firebase AI Logic + Android SpeechRecognizer/TTS) and connects to the live FastAPI server via **Settings → Backend Sync**.
+- **Python Backend (`/backend`)**: FastAPI, SQLAlchemy 2.0, PostgreSQL, Alembic, Pydantic v2, Argon2 + JWT multi-tenant auth, Sarvam AI (`saaras:v4` / `bulbul:v3`), Google Gemini, Exotel, WhatsApp Cloud API, and FCM.
+- **14 Indian Languages**: Hinglish, Hindi, English, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Punjabi, Odia, Assamese, and Urdu (RTL) with independent Shopkeeper UI vs. Customer Conversation languages.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See `backend/README.md` for server setup and API docs.

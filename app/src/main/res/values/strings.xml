@@ -1,0 +1,167 @@
+<resources>
+    <string name="app_name" translatable="false">ApniDukan</string>
+    <string name="tagline">Your Shop, Your AI Assistant.</string>
+    <string name="lang_picker_title">Choose Your Language</string>
+    <string name="lang_picker_subtitle">Select your preferred shopkeeper app language. You can change this anytime in Settings.</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_reject">Reject</string>
+    <string name="btn_accept">Accept</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_inventory">Stock</string>
+    <string name="nav_voice">AI Voice</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_more">More</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Shopkeeper Login</string>
+    <string name="auth_register_title">Create Your Shop</string>
+    <string name="auth_forgot_title">Reset Password</string>
+    <string name="auth_email_or_phone">Phone Number or Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm_password">Confirm Password</string>
+    <string name="auth_login_btn">Login to Shop</string>
+    <string name="auth_register_btn">Create Account &amp; Shop</string>
+    <string name="auth_forgot_link">Forgot Password?</string>
+    <string name="auth_switch_to_register">New shopkeeper? Register</string>
+    <string name="auth_switch_to_login">Already have a shop? Login</string>
+    <string name="auth_reset_btn">Send Reset Code</string>
+    <string name="auth_reset_sent">Password reset instructions saved locally. Use your phone to update in Settings.</string>
+    <string name="auth_error_required">Please fill all required fields.</string>
+    <string name="auth_error_invalid_login">Invalid phone/email or password.</string>
+    <string name="auth_error_password_mismatch">Passwords do not match.</string>
+
+    <!-- Shop Profile -->
+    <string name="shop_setup_title">Shop Profile Setup</string>
+    <string name="shop_name">Shop Name</string>
+    <string name="owner_name">Owner Name</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="shop_address">Shop Address</string>
+    <string name="village_town">Village / Town</string>
+    <string name="pin_code">PIN Code</string>
+    <string name="opening_hour">Opening Time</string>
+    <string name="closing_hour">Closing Time</string>
+    <string name="home_delivery">Home Delivery Available</string>
+    <string name="store_pickup">Store Pickup Available</string>
+
+    <!-- Dashboard -->
+    <string name="kpi_todays_sales">Today\'s Sales</string>
+    <string name="kpi_total_orders">Total Orders</string>
+    <string name="kpi_pending_orders">Pending Orders</string>
+    <string name="kpi_in_stock">In Stock</string>
+    <string name="kpi_low_stock">Low Stock</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="qa_add_product">Add Product</string>
+    <string name="qa_update_stock">Update Stock</string>
+    <string name="qa_view_orders">View Orders</string>
+    <string name="qa_voice_assistant">Voice AI</string>
+    <string name="recent_orders">Recent Orders</string>
+    <string name="low_stock_alerts">Low Stock Alerts</string>
+    <string name="starter_catalog_title">Start Faster with Kirana Essentials</string>
+    <string name="starter_catalog_desc">Your shop is currently empty. Add common items like Aata, Oil, Rice, Dal, Maggi and Parle-G in one tap.</string>
+    <string name="starter_catalog_btn">Add Kirana Starter Catalog</string>
+    <string name="starter_catalog_added">Kirana starter products added!</string>
+    <string name="shop_open_badge">Open Now</string>
+
+    <!-- Inventory -->
+    <string name="inventory_title">Inventory</string>
+    <string name="search_products">Search products…</string>
+    <string name="all_categories">All</string>
+    <string name="add_product_title">Add New Product</string>
+    <string name="edit_product_title">Edit Product</string>
+    <string name="product_name">Product Name</string>
+    <string name="product_category">Category</string>
+    <string name="product_price">Price (₹)</string>
+    <string name="product_unit">Unit (kg, L, pkt)</string>
+    <string name="product_quantity">Available Quantity</string>
+    <string name="low_stock_threshold">Low-Stock Alert Level</string>
+    <string name="stock_verified">Verified</string>
+    <string name="stock_estimated">Estimated</string>
+    <string name="mark_verified">Physically Verified</string>
+    <string name="audit_log_title">Stock Audit History</string>
+    <string name="empty_inventory_title">No Products Yet</string>
+    <string name="empty_inventory_desc">Add your first item manually, use Voice AI, or load the starter kirana list.</string>
+
+    <!-- Voice Assistant -->
+    <string name="voice_title">AI Voice Assistant</string>
+    <string name="mode_shopkeeper">Shopkeeper Mode</string>
+    <string name="mode_customer">Customer Order</string>
+    <string name="tap_to_speak">Tap to Speak</string>
+    <string name="listening_label">Listening…</string>
+    <string name="thinking_label">AI is thinking…</string>
+    <string name="speaking_label">Speaking…</string>
+    <string name="type_command_hint">Or type a Hindi, Hinglish, or regional message…</string>
+    <string name="send_btn">Send</string>
+    <string name="mic_permission_needed">Microphone permission is needed to use voice input.</string>
+    <string name="grant_permission">Grant Mic Access</string>
+    <string name="confirm_update_title">Confirm Stock Update</string>
+    <string name="confirm_order_title">Confirm Customer Order</string>
+    <string name="conv_language_label">Conversation Language</string>
+    <string name="auto_detect">Auto-Detect</string>
+    <string name="whatsapp_ready">WhatsApp confirmation message prepared</string>
+    <string name="tts_fallback_banner">Sarvam TTS is unavailable for this language. Using device voice or text response.</string>
+
+    <!-- Orders -->
+    <string name="orders_title">Orders</string>
+    <string name="empty_orders_title">No Orders Yet</string>
+    <string name="empty_orders_desc">Customer orders placed via Voice AI or phone call will appear here.</string>
+    <string name="delivery_label">Home Delivery</string>
+    <string name="pickup_label">Store Pickup</string>
+    <string name="advance_status">Advance Status</string>
+    <string name="status_new">New</string>
+    <string name="status_pending_approval">Pending Approval</string>
+    <string name="status_accepted">Accepted</string>
+    <string name="status_preparing">Preparing</string>
+    <string name="status_ready_for_pickup">Ready for Pickup</string>
+    <string name="status_out_for_delivery">Out for Delivery</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <!-- Customers -->
+    <string name="customers_title">Customers</string>
+    <string name="empty_customers_title">No Customers Yet</string>
+    <string name="empty_customers_desc">Customers are automatically added when orders are confirmed.</string>
+    <string name="total_spent">Total Spent</string>
+    <string name="last_order">Last Order</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Sales Reports</string>
+    <string name="period_daily">Daily</string>
+    <string name="period_weekly">Weekly</string>
+    <string name="period_monthly">Monthly</string>
+    <string name="revenue_chart_title">Revenue Trend</string>
+    <string name="best_sellers_title">Best-Selling Products</string>
+    <string name="inventory_insights_title">Inventory Insights</string>
+    <string name="no_sales_yet">Complete your first order to see sales charts and top items.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_ui_language">Shopkeeper App Language</string>
+    <string name="settings_conv_language">Customer Voice Language</string>
+    <string name="settings_voice_pref">Preferred Voice Gender</string>
+    <string name="voice_default">Default</string>
+    <string name="voice_male">Male</string>
+    <string name="voice_female">Female</string>
+    <string name="settings_backend_sync">Backend Sync (FastAPI)</string>
+    <string name="backend_local_mode">Local Mode (On-Device Room)</string>
+    <string name="backend_live_mode">Live FastAPI Mode</string>
+    <string name="backend_url_hint">https://your-api.example.com</string>
+    <string name="test_connection">Test Connection</string>
+    <string name="settings_integrations">External Integrations Status</string>
+    <string name="awaiting_config">Awaiting Backend Keys</string>
+    <string name="ready_via_firebase">Active (Firebase AI Logic)</string>
+    <string name="shop_profile_section">Shop Profile</string>
+</resources>

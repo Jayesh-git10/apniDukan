@@ -1,0 +1,6 @@
+{
+  "name": "ApniDukan",
+  "description": "Multilingual AI-powered voice assistant for Indian kirana shops and small retailers — Aapki Dukaan, Aapka AI Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

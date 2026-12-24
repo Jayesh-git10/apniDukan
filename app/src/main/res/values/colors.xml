@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="apni_yellow_primary">#FFC928</color>
+    <color name="apni_yellow_secondary">#FFE28A</color>
+    <color name="apni_white">#FFFFFF</color>
+    <color name="apni_cream">#FFFDF5</color>
+    <color name="apni_text_primary">#252525</color>
+    <color name="apni_text_secondary">#777777</color>
+    <color name="apni_border">#F1E8CC</color>
+    <color name="apni_success">#269B55</color>
+    <color name="apni_error">#DC4545</color>
+</resources>
