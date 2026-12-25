@@ -162,6 +162,6 @@
     <string name="test_connection">Test Connection</string>
     <string name="settings_integrations">External Integrations Status</string>
     <string name="awaiting_config">Awaiting Backend Keys</string>
-    <string name="ready_via_firebase">Active (Firebase AI Logic)</string>
+    <string name="ready_via_sarvam">Via FastAPI (Sarvam 105B)</string>
     <string name="shop_profile_section">Shop Profile</string>
 </resources>

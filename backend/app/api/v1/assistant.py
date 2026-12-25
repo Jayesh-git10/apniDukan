@@ -6,11 +6,18 @@ from app.core.dependencies import AuthContext, get_current_auth
 from app.core.language_registry import get_language
 from app.database import get_db
 from app.models.models import AIConversationLog
-from app.schemas.schemas import AssistantChatRequest, AssistantChatResponse
+from app.schemas.schemas import (
+    AssistantChatRequest,
+    AssistantChatResponse,
+    AssistantTurnRequest,
+    AssistantTurnResponse,
+)
 from app.services.exotel_service import handle_incoming_call
-from app.services.gemini_service import GeminiServiceError, generate_assistant_reply
 from app.services.sarvam_service import (
     SarvamNotConfiguredError,
+    SarvamServiceError,
+    generate_assistant_reply,
+    process_assistant_turn,
     synthesize_speech_bulbul,
     transcribe_audio_saaras,
 )
@@ -39,7 +46,7 @@ def chat(
             catalog=catalog,
             shop_context=shop_ctx,
         )
-    except GeminiServiceError as exc:
+    except (SarvamNotConfiguredError, SarvamServiceError) as exc:
         raise HTTPException(status_code=503, detail=str(exc))
 
     lang = get_language(result["detected_language"])
@@ -65,6 +72,22 @@ def chat(
         tts_provider=tts_provider,
         tts_fallback_note=tts_note,
     )
+
+
+@router.post("/turn", response_model=AssistantTurnResponse)
+def voice_turn(payload: AssistantTurnRequest):
+    try:
+        result = process_assistant_turn(
+            mode=payload.mode,
+            user_message=payload.user_message,
+            preferred_language_code=payload.preferred_language_code,
+            shop=payload.shop.model_dump() if payload.shop else None,
+            products=[p.model_dump() for p in payload.products],
+            recent_transcript=[t.model_dump() for t in payload.recent_transcript],
+        )
+    except (SarvamNotConfiguredError, SarvamServiceError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    return AssistantTurnResponse(**result)
 
 
 @router.post("/stt")

@@ -123,3 +123,72 @@ class AssistantChatResponse(BaseModel):
     requires_confirmation: bool = False
     tts_provider: str = "sarvam_bulbul"
     tts_fallback_note: Optional[str] = None
+
+
+class AssistantShopContext(BaseModel):
+    shop_name: str = "ApniDukan"
+    village_or_town: str = ""
+    opening_hour: str = "08:00"
+    closing_hour: str = "21:30"
+    home_delivery_available: bool = True
+    store_pickup_available: bool = True
+
+
+class AssistantProductItem(BaseModel):
+    id: int
+    name: str
+    price: float
+    unit: str
+    quantity: float
+    verification_status: str = "ESTIMATED"
+
+
+class AssistantTranscriptTurn(BaseModel):
+    role: str
+    text: str
+
+
+class AssistantTurnRequest(BaseModel):
+    mode: str = "SHOPKEEPER"
+    user_message: str = Field(..., min_length=1)
+    preferred_language_code: str = "auto"
+    shop: Optional[AssistantShopContext] = None
+    products: List[AssistantProductItem] = Field(default_factory=list)
+    recent_transcript: List[AssistantTranscriptTurn] = Field(default_factory=list)
+
+
+class ProposedStockUpdateOut(BaseModel):
+    product_id: int
+    product_name: str
+    action: str
+    quantity: float
+    unit: str
+    is_ambiguous: bool
+    note: str
+
+
+class ProposedOrderItemOut(BaseModel):
+    product_id: int
+    product_name: str
+    unit: str
+    quantity: float
+    unit_price: float
+
+
+class ProposedOrderDraftOut(BaseModel):
+    customer_name: str = ""
+    customer_phone: str = ""
+    is_home_delivery: bool = False
+    delivery_address: str = ""
+    pickup_time: str = ""
+    ready_for_confirmation: bool = False
+    items: List[ProposedOrderItemOut] = Field(default_factory=list)
+
+
+class AssistantTurnResponse(BaseModel):
+    reply_text: str
+    detected_language_code: str
+    intent: str
+    is_code_mixed: bool = False
+    proposed_stock_update: Optional[ProposedStockUpdateOut] = None
+    proposed_order_draft: Optional[ProposedOrderDraftOut] = None

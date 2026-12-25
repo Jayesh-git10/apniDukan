@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.core.locale.ProvideLocalizedApp
-import com.example.core.security.configureAppCheck
 import com.example.ui.ApniDukanViewModel
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.CustomersScreen
@@ -90,9 +89,6 @@ private enum class AppTab(val icon: ImageVector) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // STEP 1: Mandatory Firebase App Check wiring with launch Intent BEFORE UI or ViewModels.
-        configureAppCheck(this, intent)
 
         // Strict light-mode edge-to-edge bars
         enableEdgeToEdge(

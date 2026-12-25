@@ -14,9 +14,8 @@ pip install -r requirements.txt
 Fill in real credentials in `backend/.env` (never commit `.env`):
 - `DATABASE_URL` (PostgreSQL, e.g. `postgresql+psycopg://user:pass@localhost:5432/apnidukan`)
 - `JWT_SECRET_KEY`
-- `GEMINI_API_KEY`
-- `SARVAM_API_KEY`
-- Exotel, WhatsApp Cloud API, and Firebase Admin keys (optional until enabled)
+- `SARVAM_API_KEY` (powers `sarvam-105b-conversations` / `sarvam-105b` LLM, `saaras:v4` STT, and `bulbul:v3` TTS)
+- Exotel, Twilio WhatsApp, and Firebase Admin keys (optional until enabled)
 
 Run migrations & server:
 ```bash

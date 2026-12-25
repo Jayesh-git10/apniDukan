@@ -2,6 +2,8 @@ package com.example.core.locale
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -34,6 +36,8 @@ fun ProvideLocalizedApp(
     content: @Composable () -> Unit
 ) {
     val baseContext = LocalContext.current
+    val activityResultOwner = LocalActivityResultRegistryOwner.current
+    val backPressedOwner = LocalOnBackPressedDispatcherOwner.current
     val spec = remember(languageCode) { LanguageRegistry.findByCode(languageCode) }
     val localizedContext = remember(baseContext, languageCode) {
         createLocalizedContext(baseContext, languageCode)
@@ -41,10 +45,16 @@ fun ProvideLocalizedApp(
     val localizedConfig = remember(localizedContext) { localizedContext.resources.configuration }
     val layoutDirection = if (spec.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
 
+    val providers = buildList {
+        add(LocalContext provides localizedContext)
+        add(LocalConfiguration provides localizedConfig)
+        add(LocalLayoutDirection provides layoutDirection)
+        activityResultOwner?.let { add(LocalActivityResultRegistryOwner provides it) }
+        backPressedOwner?.let { add(LocalOnBackPressedDispatcherOwner provides it) }
+    }.toTypedArray()
+
     CompositionLocalProvider(
-        LocalContext provides localizedContext,
-        LocalConfiguration provides localizedConfig,
-        LocalLayoutDirection provides layoutDirection,
+        values = providers,
         content = content
     )
 }

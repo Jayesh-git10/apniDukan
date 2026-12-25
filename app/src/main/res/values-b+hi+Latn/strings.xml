@@ -151,6 +151,6 @@
     <string name="test_connection">Connection Check</string>
     <string name="settings_integrations">External Services Status</string>
     <string name="awaiting_config">Backend Keys Baki Hain</string>
-    <string name="ready_via_firebase">Active (Firebase AI Logic)</string>
+    <string name="ready_via_sarvam">FastAPI ke zariye (Sarvam 105B)</string>
     <string name="shop_profile_section">Dukaan Profile</string>
 </resources>

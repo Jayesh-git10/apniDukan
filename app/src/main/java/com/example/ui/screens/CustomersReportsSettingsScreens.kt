@@ -510,7 +510,11 @@ fun SettingsScreen(
             WarmCard {
                 Text(stringResource(R.string.settings_integrations), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                IntegrationRow("Gemini AI (Android)", stringResource(R.string.ready_via_firebase), true)
+                IntegrationRow(
+                    "Sarvam 105B LLM",
+                    backendHealth.integrations["sarvam"] ?: stringResource(R.string.ready_via_sarvam),
+                    backendHealth.integrations["sarvam"] == "configured"
+                )
                 IntegrationRow("On-Device Speech / TTS", "Active (Android)", true)
                 IntegrationRow("Sarvam Saaras STT (13 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), false)
                 IntegrationRow("Sarvam Bulbul TTS (11 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), false)

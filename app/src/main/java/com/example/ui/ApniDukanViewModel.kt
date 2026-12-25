@@ -6,9 +6,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.core.locale.LanguageRegistry
 import com.example.core.locale.VoiceGender
-import com.example.data.ai.GeminiAssistantEngine
 import com.example.data.ai.ProposedOrderDraft
 import com.example.data.ai.ProposedStockUpdate
+import com.example.data.ai.SarvamAssistantEngine
 import com.example.data.ai.SpeechStatus
 import com.example.data.ai.VoiceSpeechManager
 import com.example.data.local.AiLogEntity
@@ -82,7 +82,7 @@ class ApniDukanViewModel(application: Application) : AndroidViewModel(applicatio
     private val prefsStore = AppPreferences(application)
     private val db = ApniDukanDatabase.getInstance(application)
     private val repo = ShopRepository(db.dao())
-    private val gemini = GeminiAssistantEngine()
+    private val sarvamAssistant = SarvamAssistantEngine()
     val speechManager = VoiceSpeechManager(application)
 
     private val _authError = MutableStateFlow<String?>(null)
@@ -364,7 +364,9 @@ class ApniDukanViewModel(application: Application) : AndroidViewModel(applicatio
                     currentState.prefs.customerConversationLanguage
                 }
 
-                val outcome = gemini.processTurn(
+                val outcome = sarvamAssistant.processTurn(
+                    backendBaseUrl = currentState.prefs.backendBaseUrl,
+                    jwtToken = currentState.prefs.jwtToken,
                     mode = mode,
                     userMessage = text,
                     preferredLanguageCode = prefLang,
@@ -393,18 +395,18 @@ class ApniDukanViewModel(application: Application) : AndroidViewModel(applicatio
                     gender = currentState.prefs.voiceGender
                 )
             } catch (e: TimeoutCancellationException) {
-                Log.e(TAG, "Gemini request timed out", e)
+                Log.e(TAG, "Sarvam request timed out", e)
                 _voiceState.value = _voiceState.value.copy(
                     isProcessing = false,
-                    error = "AI response timed out. Please try again."
+                    error = "Sarvam AI response timed out. Please try again."
                 )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "Gemini assistant failed", e)
+                Log.e(TAG, "Sarvam assistant failed", e)
                 _voiceState.value = _voiceState.value.copy(
                     isProcessing = false,
-                    error = e.localizedMessage ?: "AI assistant error. Check Firebase AI Logic setup and network."
+                    error = e.localizedMessage ?: "Sarvam AI error. Check Backend Sync URL and SARVAM_API_KEY in backend/.env."
                 )
             }
         }

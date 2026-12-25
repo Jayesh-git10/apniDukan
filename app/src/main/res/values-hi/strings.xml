@@ -151,6 +151,6 @@
     <string name="test_connection">कनेक्शन जाँचें</string>
     <string name="settings_integrations">बाहरी सेवाओं की स्थिति</string>
     <string name="awaiting_config">बैकएंड कुंजियाँ प्रतीक्षित</string>
-    <string name="ready_via_firebase">सक्रिय (Firebase AI Logic)</string>
+    <string name="ready_via_sarvam">FastAPI द्वारा (Sarvam 105B)</string>
     <string name="shop_profile_section">दुकान प्रोफ़ाइल</string>
 </resources>

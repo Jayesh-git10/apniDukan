@@ -13,7 +13,7 @@ settings = get_settings()
 
 app = FastAPI(
     title="ApniDukan API",
-    description="Multilingual AI-powered kirana shop backend (Python FastAPI + PostgreSQL + Sarvam AI + Gemini).",
+    description="Multilingual AI-powered kirana shop backend (Python FastAPI + PostgreSQL + Sarvam AI).",
     version="1.0.0",
 )
 
