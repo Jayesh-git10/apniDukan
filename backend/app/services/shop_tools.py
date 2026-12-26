@@ -4,6 +4,7 @@ from typing import Any, Dict, List
 
 from sqlalchemy.orm import Session
 
+from app.core.language_registry import get_language
 from app.models.models import (
     Customer,
     InventoryTransaction,
@@ -215,6 +216,160 @@ def create_order(
             kind="APPROVAL_NEEDED" if requires_approval else "NEW_ORDER",
             title=f"New Order for {shop.shop_name}",
             body=f"{customer.name} ({customer.phone}) - Rs.{round(total, 2)}",
+        )
+    )
+    db.commit()
+    db.refresh(order)
+    return order
+
+
+def create_pending_confirmation_order(
+    db: Session,
+    shop: Shop,
+    customer_name: str,
+    customer_phone: str,
+    items: List[Dict[str, Any]],
+    is_home_delivery: bool = False,
+    delivery_address: str = "",
+    pickup_time: str = "",
+    language_code: str = "hi-Latn",
+) -> Order:
+    if is_home_delivery and not shop.home_delivery_available:
+        raise ValueError("Home delivery is disabled for this shop. Offer store pickup instead.")
+    if not items:
+        raise ValueError("Order must include at least one item.")
+    if not get_language(language_code):
+        raise ValueError(f"Unsupported language code: {language_code}")
+
+    customer = db.query(Customer).filter(
+        Customer.shop_id == shop.id,
+        Customer.phone == customer_phone.strip(),
+    ).first()
+    if not customer:
+        customer = Customer(
+            shop_id=shop.id,
+            name=customer_name.strip(),
+            phone=customer_phone.strip(),
+            total_spent=0.0,
+            order_count=0,
+        )
+        db.add(customer)
+        db.flush()
+
+    total = 0.0
+    order_items: List[OrderItem] = []
+    for req in items:
+        product = db.query(Product).filter(
+            Product.shop_id == shop.id,
+            Product.id == int(req["product_id"]),
+        ).first()
+        if not product:
+            raise ValueError(f"Product ID {req['product_id']} not found in this shop.")
+        quantity = float(req["quantity"])
+        if quantity <= 0:
+            raise ValueError("Item quantity must be positive.")
+        line_total = round(quantity * product.price, 2)
+        total += line_total
+        order_items.append(
+            OrderItem(
+                product_id=product.id,
+                product_name=product.name,
+                unit=product.unit,
+                quantity=quantity,
+                unit_price=product.price,
+                line_total=line_total,
+            )
+        )
+
+    order = Order(
+        shop_id=shop.id,
+        customer_id=customer.id,
+        status=OrderStatus.PENDING_CUSTOMER_CONFIRMATION.value,
+        is_home_delivery=is_home_delivery,
+        delivery_address=delivery_address,
+        pickup_time=pickup_time,
+        total_amount=round(total, 2),
+        language_code=language_code,
+        confirmation_call_status="queued",
+    )
+    order.items = order_items
+    db.add(order)
+    db.commit()
+    db.refresh(order)
+    return order
+
+
+def apply_voice_order_confirmation(db: Session, order_id: int, confirmed: bool) -> Order | None:
+    order = (
+        db.query(Order)
+        .filter(Order.id == order_id)
+        .with_for_update()
+        .first()
+    )
+    if not order or order.status != OrderStatus.PENDING_CUSTOMER_CONFIRMATION.value:
+        return None
+
+    if not confirmed:
+        order.status = OrderStatus.CANCELLED.value
+        order.confirmation_call_status = "not_confirmed"
+        db.commit()
+        db.refresh(order)
+        return order
+
+    customer = db.query(Customer).filter(Customer.id == order.customer_id).first()
+    if not customer:
+        raise ValueError("Order customer no longer exists.")
+
+    warnings: List[str] = []
+    requires_approval = False
+    for item in order.items:
+        product = db.query(Product).filter(
+            Product.shop_id == order.shop_id,
+            Product.id == item.product_id,
+        ).first()
+        if not product:
+            raise ValueError(f"Product ID {item.product_id} no longer exists in this shop.")
+        if product.quantity < item.quantity:
+            requires_approval = True
+            warnings.append(
+                f"{product.name}: requested {item.quantity} {product.unit}, "
+                f"only {product.quantity} available"
+            )
+        if product.verification_status != StockVerificationStatus.VERIFIED.value:
+            requires_approval = True
+            warnings.append(f"{product.name}: estimated stock requires verification")
+
+        previous_quantity = product.quantity
+        product.quantity = max(0.0, previous_quantity - item.quantity)
+        db.add(
+            InventoryTransaction(
+                shop_id=order.shop_id,
+                product_id=product.id,
+                delta_quantity=-item.quantity,
+                previous_quantity=previous_quantity,
+                new_quantity=product.quantity,
+                source="ORDER",
+                confirmed_by_user=True,
+                note=f"Customer order ({customer.phone})",
+            )
+        )
+
+    now = datetime.now(timezone.utc)
+    order.requires_approval = requires_approval
+    order.stock_warning = "; ".join(warnings)
+    order.status = (
+        OrderStatus.PENDING_APPROVAL.value if requires_approval else OrderStatus.NEW.value
+    )
+    order.confirmation_call_status = "confirmed"
+    customer.total_spent += order.total_amount
+    customer.order_count += 1
+    customer.last_order_at = now
+    db.add(
+        Notification(
+            shop_id=order.shop_id,
+            kind="APPROVAL_NEEDED" if requires_approval else "NEW_ORDER",
+            title=f"New Order for {customer.name}",
+            body=f"{customer.name} ({customer.phone}) - Rs.{order.total_amount}",
         )
     )
     db.commit()

@@ -85,7 +85,6 @@ class OrderCreate(BaseModel):
     delivery_address: str = ""
     pickup_time: str = ""
     language_code: str = "hi-Latn"
-    explicit_customer_confirmation: bool = False
     items: List[OrderItemCreate]
 
 
@@ -105,6 +104,7 @@ class OrderOut(BaseModel):
     requires_approval: bool
     stock_warning: str
     whatsapp_status: str
+    confirmation_call_status: str
     created_at: datetime
     model_config = {"from_attributes": True}
 
