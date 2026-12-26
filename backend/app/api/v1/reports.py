@@ -24,6 +24,7 @@ def sales_summary(
             Order.shop_id == auth.shop.id,
             Order.created_at >= cutoff,
             Order.status != OrderStatus.CANCELLED.value,
+            Order.status != OrderStatus.PENDING_CUSTOMER_CONFIRMATION.value,
         )
         .all()
     )

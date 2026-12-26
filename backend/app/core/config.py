@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     SARVAM_API_KEY: str = ""
+    SARVAM_VOICE_AGENTS_API_KEY: str = ""
+    SARVAM_VOICE_ORG_ID: str = ""
+    SARVAM_VOICE_WORKSPACE_ID: str = ""
+    SARVAM_VOICE_CAMPAIGN_ID: str = ""
+    SARVAM_VOICE_WEBHOOK_SIGNING_SECRET: str = ""
 
     EXOTEL_ACCOUNT_SID: str = ""
     EXOTEL_API_KEY: str = ""
@@ -44,6 +49,13 @@ class Settings(BaseSettings):
             "database": "configured" if bool(self.DATABASE_URL) else "awaiting_configuration",
             "jwt": "configured" if bool(self.JWT_SECRET_KEY) else "awaiting_configuration",
             "sarvam": "configured" if bool(self.SARVAM_API_KEY) else "awaiting_configuration",
+            "sarvam_voice_agents": "configured" if all([
+                self.SARVAM_VOICE_AGENTS_API_KEY,
+                self.SARVAM_VOICE_ORG_ID,
+                self.SARVAM_VOICE_WORKSPACE_ID,
+                self.SARVAM_VOICE_CAMPAIGN_ID,
+                self.SARVAM_VOICE_WEBHOOK_SIGNING_SECRET,
+            ]) else "awaiting_configuration",
             "exotel": "configured" if all([self.EXOTEL_ACCOUNT_SID, self.EXOTEL_API_KEY, self.EXOTEL_API_TOKEN]) else "awaiting_configuration",
             "whatsapp": "configured" if all([self.TWILIO_ACCOUNT_SID, self.TWILIO_AUTH_TOKEN, self.TWILIO_WHATSAPP_NUMBER]) else "awaiting_configuration",
             "fcm": "configured" if all([self.FIREBASE_PROJECT_ID, self.FIREBASE_CLIENT_EMAIL, self.FIREBASE_PRIVATE_KEY]) else "awaiting_configuration",

@@ -28,6 +28,7 @@ class StockVerificationStatus(str, Enum):
 
 
 class OrderStatus(str, Enum):
+    PENDING_CUSTOMER_CONFIRMATION = "PENDING_CUSTOMER_CONFIRMATION"
     NEW = "NEW"
     PENDING_APPROVAL = "PENDING_APPROVAL"
     ACCEPTED = "ACCEPTED"
@@ -157,6 +158,8 @@ class Order(Base):
     requires_approval: Mapped[bool] = mapped_column(Boolean, default=False)
     stock_warning: Mapped[str] = mapped_column(Text, default="")
     whatsapp_status: Mapped[str] = mapped_column(String(32), default="pending")
+    confirmation_call_status: Mapped[str] = mapped_column(String(32), default="not_requested")
+    sarvam_confirmation_cohort_id: Mapped[str] = mapped_column(String(120), default="")
     language_code: Mapped[str] = mapped_column(String(16), default="hi-Latn")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
