@@ -18,7 +18,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return _password_hash.verify(plain_password, hashed_password)
 
 
-def create_access_token(subject: str, shop_id: int) -> str:
+def create_access_token(subject: str, shop_id: int, role: str = "SHOP_OWNER") -> str:
     settings = get_settings()
     if not settings.JWT_SECRET_KEY:
         raise RuntimeError("JWT_SECRET_KEY is missing. Configure backend/.env before issuing tokens.")
@@ -26,6 +26,7 @@ def create_access_token(subject: str, shop_id: int) -> str:
     payload: Dict[str, Any] = {
         "sub": str(subject),
         "shop_id": shop_id,
+        "role": role,
         "exp": expire,
     }
     return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)

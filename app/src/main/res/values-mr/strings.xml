@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">तुमचे दुकान, तुमचा AI सहाय्यक.</string>
     <string name="lang_picker_title">तुमची भाषा निवडा</string>
     <string name="lang_picker_subtitle">दुकानदार अ‍ॅपसाठी तुमची भाषा निवडा. सेटिंग्जमध्ये कधीही बदलता येईल.</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ऑर्डर्स पहा</string>
     <string name="qa_voice_assistant">AI आवाज</string>
     <string name="recent_orders">अलीकडील ऑर्डर्स</string>
-    <string name="starter_catalog_title">किराणा यादी एका क्लिकमध्ये</string>
-    <string name="starter_catalog_btn">स्टार्टर यादी जोडा</string>
     <string name="inventory_title">इन्व्हेंटरी / स्टॉक</string>
     <string name="search_products">वस्तू शोधा…</string>
     <string name="stock_verified">पडताळलेले</string>

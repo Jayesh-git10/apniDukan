@@ -23,10 +23,11 @@ import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDone
-import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Store
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
@@ -299,16 +300,17 @@ fun SettingsScreen(
     prefs: UserPrefs,
     shop: ShopEntity?,
     backendHealth: BackendHealthUi,
+    isShopOwner: Boolean = true,
     onSelectUiLanguage: (String) -> Unit,
     onSelectConversationLanguage: (String) -> Unit,
     onSelectVoiceGender: (VoiceGender) -> Unit,
     onUpdateShopProfile: (ShopEntity) -> Unit,
     onSaveBackendConfig: (BackendMode, String) -> Unit,
     onTestConnection: (String) -> Unit,
+    onRefreshData: () -> Unit = {},
     onLogout: () -> Unit
 ) {
     var backendUrl by remember(prefs.backendBaseUrl) { mutableStateOf(prefs.backendBaseUrl) }
-    var useLiveBackend by remember(prefs.backendMode) { mutableStateOf(prefs.backendMode == BackendMode.LIVE) }
     var homeDelivery by remember(shop?.homeDeliveryAvailable) { mutableStateOf(shop?.homeDeliveryAvailable ?: true) }
     var storePickup by remember(shop?.storePickupAvailable) { mutableStateOf(shop?.storePickupAvailable ?: true) }
     var openingHour by remember(shop?.openingHour) { mutableStateOf(shop?.openingHour ?: "08:00") }
@@ -323,6 +325,35 @@ fun SettingsScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // 0. Authenticated Account Summary (visible to both roles)
+        item {
+            WarmCard(containerColor = SoftYellowTint, borderColor = PrimaryYellow) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Person, contentDescription = null, tint = PrimaryText)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.account_info_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "${prefs.userName.ifBlank { prefs.userIdentifier }} • ${if (isShopOwner) stringResource(R.string.role_shop_owner) else stringResource(R.string.role_customer)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (prefs.userPhone.isNotBlank()) {
+                    Text(prefs.userPhone, style = MaterialTheme.typography.bodySmall, color = SecondaryText)
+                }
+                if (shop != null) {
+                    Text("${stringResource(R.string.linked_shop_label)}: ${shop.shopName}", style = MaterialTheme.typography.bodySmall, color = SecondaryText)
+                }
+                Spacer(Modifier.height(8.dp))
+                SecondaryWarmButton(
+                    text = stringResource(R.string.btn_refresh),
+                    icon = Icons.Rounded.Refresh,
+                    onClick = onRefreshData,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
         // 1. Shopkeeper UI Language
         item {
             WarmCard {
@@ -401,8 +432,8 @@ fun SettingsScreen(
             }
         }
 
-        // 3. Shop Profile Controls
-        if (shop != null) {
+        // 3. Shop Profile Controls (Shop Owner only)
+        if (isShopOwner && shop != null) {
             item {
                 WarmCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -445,26 +476,16 @@ fun SettingsScreen(
             }
         }
 
-        // 4. Python FastAPI Backend Sync Configuration
-        item {
+        // 4. Python FastAPI Backend Sync Configuration (Shop Owner only)
+        if (isShopOwner) item {
             WarmCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (useLiveBackend) Icons.Rounded.CloudDone else Icons.Rounded.CloudOff, contentDescription = null, tint = PrimaryText)
+                    Icon(Icons.Rounded.CloudDone, contentDescription = null, tint = PrimaryText)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.settings_backend_sync), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
-                Spacer(Modifier.height(6.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        if (useLiveBackend) stringResource(R.string.backend_live_mode) else stringResource(R.string.backend_local_mode),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Switch(
-                        checked = useLiveBackend,
-                        onCheckedChange = { useLiveBackend = it },
-                        colors = SwitchDefaults.colors(checkedThumbColor = PrimaryText, checkedTrackColor = PrimaryYellow)
-                    )
-                }
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.backend_live_mode), style = MaterialTheme.typography.bodySmall, color = SuccessGreen, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = backendUrl,
@@ -483,10 +504,7 @@ fun SettingsScreen(
                     PrimaryYellowButton(
                         text = stringResource(R.string.btn_save),
                         onClick = {
-                            onSaveBackendConfig(
-                                if (useLiveBackend) BackendMode.LIVE else BackendMode.LOCAL,
-                                backendUrl
-                            )
+                            onSaveBackendConfig(BackendMode.LIVE, backendUrl)
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -505,8 +523,8 @@ fun SettingsScreen(
             }
         }
 
-        // 5. External Integrations Status (Honest Reporting!)
-        item {
+        // 5. External Integrations Status (Honest Reporting! Shop Owner only)
+        if (isShopOwner) item {
             WarmCard {
                 Text(stringResource(R.string.settings_integrations), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
@@ -516,11 +534,11 @@ fun SettingsScreen(
                     backendHealth.integrations["sarvam"] == "configured"
                 )
                 IntegrationRow("On-Device Speech / TTS", "Active (Android)", true)
-                IntegrationRow("Sarvam Saaras STT (13 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), false)
-                IntegrationRow("Sarvam Bulbul TTS (11 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), false)
-                IntegrationRow("Exotel Phone Webhooks", backendHealth.integrations["exotel"] ?: stringResource(R.string.awaiting_config), false)
-                IntegrationRow("WhatsApp Cloud API", backendHealth.integrations["whatsapp"] ?: stringResource(R.string.awaiting_config), false)
-                IntegrationRow("Firebase Cloud Messaging", backendHealth.integrations["fcm"] ?: stringResource(R.string.awaiting_config), false)
+                IntegrationRow("Sarvam Saaras STT (13 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), backendHealth.integrations["sarvam"] == "configured")
+                IntegrationRow("Sarvam Bulbul TTS (11 langs)", backendHealth.integrations["sarvam"] ?: stringResource(R.string.awaiting_config), backendHealth.integrations["sarvam"] == "configured")
+                IntegrationRow("Exotel Phone Webhooks", backendHealth.integrations["exotel"] ?: stringResource(R.string.awaiting_config), backendHealth.integrations["exotel"] == "configured")
+                IntegrationRow("Twilio WhatsApp", backendHealth.integrations["whatsapp"] ?: stringResource(R.string.awaiting_config), backendHealth.integrations["whatsapp"] == "configured")
+                IntegrationRow("Firebase Cloud Messaging", backendHealth.integrations["fcm"] ?: stringResource(R.string.awaiting_config), backendHealth.integrations["fcm"] == "configured")
             }
         }
 

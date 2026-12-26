@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import AuthContext, get_current_auth
+from app.core.dependencies import AuthContext, require_shop_owner
 from app.database import get_db
 from app.models.models import Customer
 
@@ -10,7 +10,7 @@ router = APIRouter(prefix="/customers", tags=["customers"])
 
 
 @router.get("")
-def list_customers(auth: AuthContext = Depends(get_current_auth), db: Session = Depends(get_db)):
+def list_customers(auth: AuthContext = Depends(require_shop_owner), db: Session = Depends(get_db)):
     customers = (
         db.query(Customer)
         .filter(Customer.shop_id == auth.shop.id)

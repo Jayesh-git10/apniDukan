@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">آپ کی دکان، آپ کا AI اسسٹنٹ۔</string>
     <string name="lang_picker_title">اپنی زبان منتخب کریں</string>
     <string name="lang_picker_subtitle">دکاندار ایپ کے لیے اپنی پسندیدہ زبان منتخب کریں۔ سیٹنگز میں کسی بھی وقت تبدیل کر سکتے ہیں۔</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">آرڈرز دیکھیں</string>
     <string name="qa_voice_assistant">AI آواز</string>
     <string name="recent_orders">حالیہ آرڈرز</string>
-    <string name="starter_catalog_title">کرانہ فہرست ایک کلک میں</string>
-    <string name="starter_catalog_btn">اسٹارٹر فہرست شامل کریں</string>
     <string name="inventory_title">اسٹاک</string>
     <string name="search_products">سامان تلاش کریں…</string>
     <string name="stock_verified">تصدیق شدہ</string>

@@ -70,10 +70,6 @@
     <string name="qa_voice_assistant">Voice AI</string>
     <string name="recent_orders">Recent Orders</string>
     <string name="low_stock_alerts">Low Stock Alerts</string>
-    <string name="starter_catalog_title">Start Faster with Kirana Essentials</string>
-    <string name="starter_catalog_desc">Your shop is currently empty. Add common items like Aata, Oil, Rice, Dal, Maggi and Parle-G in one tap.</string>
-    <string name="starter_catalog_btn">Add Kirana Starter Catalog</string>
-    <string name="starter_catalog_added">Kirana starter products added!</string>
     <string name="shop_open_badge">Open Now</string>
 
     <!-- Inventory -->
@@ -92,8 +88,8 @@
     <string name="stock_estimated">Estimated</string>
     <string name="mark_verified">Physically Verified</string>
     <string name="audit_log_title">Stock Audit History</string>
-    <string name="empty_inventory_title">No Products Yet</string>
-    <string name="empty_inventory_desc">Add your first item manually, use Voice AI, or load the starter kirana list.</string>
+    <string name="empty_inventory_title">Your inventory is empty</string>
+    <string name="empty_inventory_desc">Your inventory is empty. Add your first product to get started.</string>
 
     <!-- Voice Assistant -->
     <string name="voice_title">AI Voice Assistant</string>
@@ -164,4 +160,53 @@
     <string name="awaiting_config">Awaiting Backend Keys</string>
     <string name="ready_via_sarvam">Via FastAPI (Sarvam 105B)</string>
     <string name="shop_profile_section">Shop Profile</string>
+
+    <!-- RBAC & Barge-In -->
+    <string name="auth_role_label">Account Role</string>
+    <string name="role_shop_owner">Shop Owner</string>
+    <string name="role_customer">Customer</string>
+    <string name="customer_setup_title">Customer Details</string>
+    <string name="customer_name_label">Your Name</string>
+    <string name="select_shop_label">Select Shop</string>
+    <string name="no_shop_for_customer_hint">No shop registered on this device yet. Create a Shop Owner account first.</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_my_orders">My Orders</string>
+    <string name="customer_voice_order_cta">Order by Voice AI</string>
+    <string name="customer_catalog_empty_title">No products yet</string>
+    <string name="customer_catalog_empty_desc">The shop has not added any products yet.</string>
+    <string name="in_stock_label">In Stock</string>
+    <string name="out_of_stock_label">Out of Stock</string>
+    <string name="assistant_speaking_barge_in">Speaking… speak anytime or tap Stop to interrupt</string>
+    <string name="stop_speaking_btn">Stop</string>
+    <string name="auth_pick_role_title">Choose how to continue</string>
+    <string name="auth_pick_role_subtitle">Sign in as a Shop Owner to manage your store or as a Customer to browse and place orders.</string>
+    <string name="role_shop_owner_desc">Manage inventory, prices, incoming orders, sales reports &amp; shop settings</string>
+    <string name="role_customer_desc">Browse available products, order by voice or cart &amp; track your orders</string>
+    <string name="auth_owner_login_title">Shop Owner Login</string>
+    <string name="auth_owner_register_title">Register Your Shop</string>
+    <string name="auth_customer_login_title">Customer Login</string>
+    <string name="auth_customer_register_title">Create Customer Account</string>
+    <string name="auth_customer_login_btn">Login as Customer</string>
+    <string name="auth_customer_register_btn">Create Customer Account</string>
+    <string name="auth_switch_role">Change Role</string>
+    <string name="server_url_btn">Server URL</string>
+    <string name="server_url_dialog_title">FastAPI Backend URL</string>
+    <string name="server_url_dialog_hint">Use http://127.0.0.1:8000 with adb reverse or your HTTPS tunnel URL.</string>
+    <string name="refresh_shops_btn">Refresh Shops</string>
+    <string name="status_pending_confirmation">Awaiting Call Confirm</string>
+    <string name="btn_cancel_order">Cancel Order</string>
+    <string name="cart_title">Your Cart</string>
+    <string name="cart_add_btn">Add</string>
+    <string name="cart_checkout_btn">Review &amp; Place Order</string>
+    <string name="cart_confirm_order_btn">Confirm &amp; Place Order</string>
+    <string name="cart_empty_hint">Add products from the shop catalog to place an order.</string>
+    <string name="cart_total_label">Total Bill</string>
+    <string name="delivery_address_label">Delivery Address</string>
+    <string name="pickup_time_label">Pickup Time (HH:MM)</string>
+    <string name="voice_empty_inventory_hint">Your inventory is empty. Add products before placing or updating orders by voice.</string>
+    <string name="account_info_title">Account Details</string>
+    <string name="linked_shop_label">Linked Shop</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="auth_server_connected">Connected to ApniDukan backend</string>
+    <string name="auth_no_shops_yet">No shops registered yet on the server. Ask a Shop Owner to register first.</string>
 </resources>

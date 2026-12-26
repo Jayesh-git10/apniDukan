@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">ನಿಮ್ಮ ಅಂಗಡಿ, ನಿಮ್ಮ AI ಸಹಾಯಕ.</string>
     <string name="lang_picker_title">ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="lang_picker_subtitle">ಅಂಗಡಿ ಆ್ಯಪ್‌ಗಾಗಿ ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು.</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ಆರ್ಡರ್‌ ನೋಡಿ</string>
     <string name="qa_voice_assistant">AI ಧ್ವನಿ</string>
     <string name="recent_orders">ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳು</string>
-    <string name="starter_catalog_title">ಕಿರಾಣಿ ಪಟ್ಟಿ ಒಂದೇ ಕ್ಲಿಕ್‌ನಲ್ಲಿ</string>
-    <string name="starter_catalog_btn">ಸ್ಟಾರ್ಟರ್ ಪಟ್ಟಿ ಸೇರಿಸಿ</string>
     <string name="inventory_title">ಸ್ಟಾಕ್</string>
     <string name="search_products">ವಸ್ತು ಹುಡುಕಿ…</string>
     <string name="stock_verified">ಪರಿಶೀಲಿಸಲಾಗಿದೆ</string>

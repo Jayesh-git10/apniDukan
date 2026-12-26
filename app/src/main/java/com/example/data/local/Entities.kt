@@ -5,12 +5,18 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+object UserRole {
+    const val SHOP_OWNER = "SHOP_OWNER"
+    const val CUSTOMER = "CUSTOMER"
+}
+
 object StockVerification {
     const val ESTIMATED = "ESTIMATED"
     const val VERIFIED = "VERIFIED"
 }
 
 object OrderStatus {
+    const val PENDING_CUSTOMER_CONFIRMATION = "PENDING_CUSTOMER_CONFIRMATION"
     const val NEW = "NEW"
     const val PENDING_APPROVAL = "PENDING_APPROVAL"
     const val ACCEPTED = "ACCEPTED"
@@ -21,6 +27,7 @@ object OrderStatus {
     const val CANCELLED = "CANCELLED"
 
     val all: List<String> = listOf(
+        PENDING_CUSTOMER_CONFIRMATION,
         NEW,
         PENDING_APPROVAL,
         ACCEPTED,
@@ -29,6 +36,12 @@ object OrderStatus {
         OUT_FOR_DELIVERY,
         COMPLETED,
         CANCELLED
+    )
+
+    val customerCancellable: Set<String> = setOf(
+        NEW,
+        PENDING_APPROVAL,
+        PENDING_CUSTOMER_CONFIRMATION
     )
 
     fun nextStatus(current: String, isDelivery: Boolean): String? = when (current) {
@@ -47,7 +60,6 @@ object InventorySource {
     const val VOICE = "VOICE"
     const val ORDER = "ORDER"
     const val RESTOCK = "RESTOCK"
-    const val STARTER = "STARTER"
     const val AUDIT = "AUDIT"
 }
 
@@ -60,6 +72,9 @@ data class UserEntity(
     val identifier: String, // phone or email normalized
     val ownerName: String,
     val passwordHash: String,
+    val role: String = UserRole.SHOP_OWNER,
+    val phone: String = "",
+    val linkedShopId: Long = 0L,
     val createdAt: Long = System.currentTimeMillis()
 )
 

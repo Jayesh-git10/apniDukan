@@ -65,10 +65,6 @@
     <string name="qa_voice_assistant">AI आवाज़</string>
     <string name="recent_orders">हाल के ऑर्डर</string>
     <string name="low_stock_alerts">कम स्टॉक चेतावनी</string>
-    <string name="starter_catalog_title">किराना सामान एक क्लिक में</string>
-    <string name="starter_catalog_desc">अभी आपकी दुकान खाली है। आटा, तेल, चावल, दाल, मैगी और पारले-जी जोड़ें।</string>
-    <string name="starter_catalog_btn">स्टार्टर सूची जोड़ें</string>
-    <string name="starter_catalog_added">किराना स्टार्टर उत्पाद जुड़ गए!</string>
     <string name="shop_open_badge">खुली है</string>
 
     <string name="inventory_title">इन्वेंटरी / स्टॉक</string>
@@ -86,8 +82,8 @@
     <string name="stock_estimated">अनुमानित</string>
     <string name="mark_verified">भौतिक रूप से सत्यापित</string>
     <string name="audit_log_title">स्टॉक बदलाव इतिहास</string>
-    <string name="empty_inventory_title">अभी कोई उत्पाद नहीं</string>
-    <string name="empty_inventory_desc">मैन्युअल रूप से जोड़ें, AI आवाज़ से बोलें या स्टार्टर सूची लोड करें।</string>
+    <string name="empty_inventory_title">इन्वेंटरी खाली है</string>
+    <string name="empty_inventory_desc">आपकी इन्वेंटरी खाली है। शुरू करने के लिए अपना पहला उत्पाद जोड़ें।</string>
 
     <string name="voice_title">AI आवाज़ सहायक</string>
     <string name="mode_shopkeeper">दुकानदार मोड</string>
@@ -96,7 +92,7 @@
     <string name="listening_label">सुन रहा हूँ…</string>
     <string name="thinking_label">AI सोच रहा है…</string>
     <string name="speaking_label">बोल रहा हूँ…</string>
-    <string name="type_command_hint">या हिंदी/हिंग्लिश में लिखें (जैसे: 10 किलो आटा आया है)</string>
+    <string name="type_command_hint">या हिंदी/हिंग्लिश में अपना संदेश लिखें…</string>
     <string name="send_btn">भेजें</string>
     <string name="mic_permission_needed">आवाज़ इनपुट के लिए माइक्रोफ़ोन अनुमति चाहिए।</string>
     <string name="grant_permission">माइक अनुमति दें</string>
@@ -153,4 +149,52 @@
     <string name="awaiting_config">बैकएंड कुंजियाँ प्रतीक्षित</string>
     <string name="ready_via_sarvam">FastAPI द्वारा (Sarvam 105B)</string>
     <string name="shop_profile_section">दुकान प्रोफ़ाइल</string>
+
+    <string name="auth_role_label">खाते की भूमिका</string>
+    <string name="role_shop_owner">दुकान मालिक</string>
+    <string name="role_customer">ग्राहक</string>
+    <string name="customer_setup_title">ग्राहक विवरण</string>
+    <string name="customer_name_label">आपका नाम</string>
+    <string name="select_shop_label">दुकान चुनें</string>
+    <string name="no_shop_for_customer_hint">इस डिवाइस पर अभी कोई दुकान पंजीकृत नहीं है। पहले दुकान मालिक खाता बनाएँ।</string>
+    <string name="nav_shop">दुकान</string>
+    <string name="nav_my_orders">मेरे ऑर्डर</string>
+    <string name="customer_voice_order_cta">वॉइस AI से ऑर्डर करें</string>
+    <string name="customer_catalog_empty_title">अभी कोई उत्पाद नहीं</string>
+    <string name="customer_catalog_empty_desc">दुकान ने अभी कोई उत्पाद नहीं जोड़ा है।</string>
+    <string name="in_stock_label">उपलब्ध</string>
+    <string name="out_of_stock_label">स्टॉक समाप्त</string>
+    <string name="assistant_speaking_barge_in">बोल रहा है… बीच में बोलकर रोक सकते हैं</string>
+    <string name="stop_speaking_btn">रोकें</string>
+    <string name="auth_pick_role_title">आगे बढ़ने का तरीका चुनें</string>
+    <string name="auth_pick_role_subtitle">दुकान प्रबंधन के लिए दुकान मालिक या खरीदारी के लिए ग्राहक चुनें।</string>
+    <string name="role_shop_owner_desc">स्टॉक, दाम, ऑर्डर, बिक्री रिपोर्ट और दुकान सेटिंग्स संभालें</string>
+    <string name="role_customer_desc">उपलब्ध उत्पाद देखें, आवाज़ या कार्ट से ऑर्डर करें और स्थिति देखें</string>
+    <string name="auth_owner_login_title">दुकान मालिक लॉगिन</string>
+    <string name="auth_owner_register_title">अपनी दुकान पंजीकृत करें</string>
+    <string name="auth_customer_login_title">ग्राहक लॉगिन</string>
+    <string name="auth_customer_register_title">ग्राहक खाता बनाएँ</string>
+    <string name="auth_customer_login_btn">ग्राहक लॉगिन करें</string>
+    <string name="auth_customer_register_btn">ग्राहक खाता बनाएँ</string>
+    <string name="auth_switch_role">भूमिका बदलें</string>
+    <string name="server_url_btn">सर्वर URL</string>
+    <string name="server_url_dialog_title">FastAPI बैकएंड URL</string>
+    <string name="server_url_dialog_hint">adb reverse के साथ http://127.0.0.1:8000 या अपना HTTPS टनल URL डालें।</string>
+    <string name="refresh_shops_btn">दुकानें रीफ़्रेश करें</string>
+    <string name="status_pending_confirmation">कॉल पुष्टि बाकी</string>
+    <string name="btn_cancel_order">ऑर्डर रद्द करें</string>
+    <string name="cart_title">आपका कार्ट</string>
+    <string name="cart_add_btn">जोड़ें</string>
+    <string name="cart_checkout_btn">ऑर्डर समीक्षा करें</string>
+    <string name="cart_confirm_order_btn">पुष्टि करें और ऑर्डर करें</string>
+    <string name="cart_empty_hint">ऑर्डर देने के लिए दुकान से उत्पाद जोड़ें।</string>
+    <string name="cart_total_label">कुल बिल</string>
+    <string name="delivery_address_label">डिलीवरी पता</string>
+    <string name="pickup_time_label">पिकअप समय (HH:MM)</string>
+    <string name="voice_empty_inventory_hint">आपकी इन्वेंटरी खाली है। वॉइस ऑर्डर या अपडेट से पहले उत्पाद जोड़ें।</string>
+    <string name="account_info_title">खाता विवरण</string>
+    <string name="linked_shop_label">जुड़ी दुकान</string>
+    <string name="btn_refresh">रीफ़्रेश</string>
+    <string name="auth_server_connected">ApniDukan बैकएंड से जुड़ा है</string>
+    <string name="auth_no_shops_yet">सर्वर पर अभी कोई दुकान नहीं है। पहले दुकान मालिक से रजिस्टर करने को कहें।</string>
 </resources>

@@ -54,6 +54,7 @@ class SarvamAssistantEngine {
     suspend fun processTurn(
         backendBaseUrl: String,
         jwtToken: String,
+        userRole: String,
         mode: String, // "SHOPKEEPER" or "CUSTOMER"
         userMessage: String,
         preferredLanguageCode: String,
@@ -69,6 +70,7 @@ class SarvamAssistantEngine {
         val api = RetrofitClient.build(effectiveUrl) { jwtToken }
         val request = AssistantTurnRequest(
             mode = mode,
+            user_role = userRole,
             user_message = userMessage,
             preferred_language_code = preferredLanguageCode,
             shop = shop?.let {

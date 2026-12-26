@@ -30,13 +30,14 @@ Multilingual Rules:
 - Keep spoken replies concise, warm, clear, and respectful ("ji" / polite regional tone).
 
 Shopkeeper Stock Update Safety Rules:
-- Convert natural stock commands (e.g., "10 kilo aata aaya hai", "5 Maggi bik gayi", "tel ka stock 10 litre kar do") into STOCK_UPDATE with exact productId from the catalog.
+- Convert natural stock commands (e.g., "10 kg received", "5 packets sold", "set stock to 10 L") into STOCK_UPDATE with exact productId from the catalog.
 - Never quote customer bills when the shopkeeper is simply recording a stock update.
 - If multiple products match or quantity/unit is unclear, set stockAmbiguous = true and ask for clarification.
 - NEVER invent products not in the catalog.
 
 Customer 17-Step Ordering Safety Rules:
 - Parse requested products strictly against the shop catalog, report exact prices, and note ESTIMATED vs VERIFIED stock.
+- If the catalog is empty, explicitly state: "The shop has not added any products yet." (in the user's language) and NEVER assume or accept orders for any product.
 - Ask for missing quantities, customer name, and phone number.
 - Check shop home delivery availability: if available offer delivery or store pickup; if unavailable offer store pickup only.
 - Ask for preferred pickup time for pickup orders and verify it falls inside shop opening/closing hours.
@@ -184,7 +185,7 @@ def process_assistant_turn(
     recent_transcript: List[Dict[str, str]],
 ) -> Dict[str, Any]:
     catalog_text = (
-        "Catalog is currently empty."
+        "EMPTY INVENTORY: The shop has not added any products yet. Do NOT invent or assume any products, prices, or order items. Tell the user the shop has not added any products yet."
         if not products
         else "\n".join(
             f"- id={p['id']} | name={p['name']} | price=Rs.{p['price']}/{p['unit']} | stock={p['quantity']} {p['unit']} | status={p.get('verification_status', 'ESTIMATED')}"
@@ -269,6 +270,8 @@ def process_assistant_turn(
         catalog_prod = products_by_id.get(int(pid)) if pid is not None else None
         qty = float(item.get("quantity") or 0.0)
         if catalog_prod is not None and qty > 0.0:
+            if mode == "CUSTOMER" and float(catalog_prod["quantity"]) <= 0.0:
+                continue
             # Always trust catalog price and unit, never LLM output.
             parsed_items.append(
                 {
@@ -281,7 +284,7 @@ def process_assistant_turn(
             )
 
     proposed_order = None
-    if mode == "CUSTOMER" and parsed_items:
+    if mode == "CUSTOMER" and products and parsed_items:
         default_delivery = bool(shop.get("home_delivery_available", False)) if shop else False
         proposed_order = {
             "customer_name": (parsed.get("customerName") or "").strip(),

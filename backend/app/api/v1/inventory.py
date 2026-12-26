@@ -2,9 +2,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import AuthContext, get_current_auth
+from app.core.dependencies import AuthContext, require_shop_owner
 from app.database import get_db
-from app.models.models import InventoryTransaction
+from app.models.models import InventoryTransaction, Product
 from app.schemas.schemas import StockAdjustRequest
 from app.services.shop_tools import update_inventory
 
@@ -14,9 +14,14 @@ router = APIRouter(prefix="/inventory", tags=["inventory"])
 @router.post("/adjust")
 def adjust_stock(
     payload: StockAdjustRequest,
-    auth: AuthContext = Depends(get_current_auth),
+    auth: AuthContext = Depends(require_shop_owner),
     db: Session = Depends(get_db),
 ):
+    product = db.query(Product).filter(Product.id == payload.product_id).first()
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found.")
+    if product.shop_id != auth.shop.id:
+        raise HTTPException(status_code=403, detail="Access denied: product belongs to another shop.")
     try:
         return update_inventory(
             db=db,
@@ -34,7 +39,7 @@ def adjust_stock(
 
 @router.get("/audit-log")
 def list_audit_log(
-    auth: AuthContext = Depends(get_current_auth),
+    auth: AuthContext = Depends(require_shop_owner),
     db: Session = Depends(get_db),
 ):
     txs = (

@@ -27,6 +27,11 @@ class StockVerificationStatus(str, Enum):
     VERIFIED = "VERIFIED"
 
 
+class UserRole(str, Enum):
+    SHOP_OWNER = "SHOP_OWNER"
+    CUSTOMER = "CUSTOMER"
+
+
 class OrderStatus(str, Enum):
     PENDING_CUSTOMER_CONFIRMATION = "PENDING_CUSTOMER_CONFIRMATION"
     NEW = "NEW"
@@ -46,11 +51,18 @@ class User(Base):
     identifier: Mapped[str] = mapped_column(String(160), unique=True, nullable=False, index=True)
     owner_name: Mapped[str] = mapped_column(String(120), nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(24), default=UserRole.SHOP_OWNER.value)
+    phone: Mapped[str] = mapped_column(String(32), default="")
+    shop_id: Mapped[int | None] = mapped_column(ForeignKey("shops.id", ondelete="SET NULL"), nullable=True, index=True)
     ui_language: Mapped[str] = mapped_column(String(16), default="hi-Latn")
     fcm_token: Mapped[str] = mapped_column(String(255), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
-    shops: Mapped[list["Shop"]] = relationship(back_populates="owner", cascade="all, delete-orphan")
+    shops: Mapped[list["Shop"]] = relationship(
+        back_populates="owner",
+        cascade="all, delete-orphan",
+        foreign_keys="Shop.owner_user_id",
+    )
 
 
 class Shop(Base):
@@ -71,7 +83,7 @@ class Shop(Base):
     exotel_virtual_number: Mapped[str] = mapped_column(String(32), default="", index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
-    owner: Mapped[User] = relationship(back_populates="shops")
+    owner: Mapped[User] = relationship(back_populates="shops", foreign_keys=[owner_user_id])
     operating_hours: Mapped[list["ShopOperatingHours"]] = relationship(back_populates="shop", cascade="all, delete-orphan")
 
 

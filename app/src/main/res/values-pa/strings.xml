@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">ਤੁਹਾਡੀ ਦੁਕਾਨ, ਤੁਹਾਡਾ AI ਸਹਾਇਕ।</string>
     <string name="lang_picker_title">ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ</string>
     <string name="lang_picker_subtitle">ਦੁਕਾਨਦਾਰ ਐਪ ਲਈ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਦੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ਆਰਡਰ ਵੇਖੋ</string>
     <string name="qa_voice_assistant">AI ਆਵਾਜ਼</string>
     <string name="recent_orders">ਤਾਜ਼ਾ ਆਰਡਰ</string>
-    <string name="starter_catalog_title">ਕਿਰਾਨਾ ਸੂਚੀ ਇੱਕ ਕਲਿੱਕ ਵਿੱਚ</string>
-    <string name="starter_catalog_btn">ਸਟਾਰਟਰ ਸੂਚੀ ਜੋੜੋ</string>
     <string name="inventory_title">ਸਟਾਕ</string>
     <string name="search_products">ਸਾਮਾਨ ਲੱਭੋ…</string>
     <string name="stock_verified">ਤਸਦੀਕਸ਼ੁਦਾ</string>

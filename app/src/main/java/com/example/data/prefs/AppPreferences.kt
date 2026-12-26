@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.core.locale.LanguageRegistry
 import com.example.core.locale.VoiceGender
+import com.example.data.local.UserRole
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -27,8 +28,12 @@ data class UserPrefs(
     val voiceGender: VoiceGender = VoiceGender.DEFAULT,
     val loggedInUserId: Long = 0L,
     val activeShopId: Long = 0L,
-    val backendMode: BackendMode = BackendMode.LOCAL,
-    val backendBaseUrl: String = "",
+    val userRole: String = UserRole.SHOP_OWNER,
+    val userName: String = "",
+    val userPhone: String = "",
+    val userIdentifier: String = "",
+    val backendMode: BackendMode = BackendMode.LIVE,
+    val backendBaseUrl: String = "http://127.0.0.1:8000",
     val jwtToken: String = ""
 )
 
@@ -40,6 +45,10 @@ class AppPreferences(private val context: Context) {
         val VOICE_GENDER = stringPreferencesKey("voice_gender")
         val USER_ID = longPreferencesKey("user_id")
         val SHOP_ID = longPreferencesKey("shop_id")
+        val USER_ROLE = stringPreferencesKey("user_role")
+        val USER_NAME = stringPreferencesKey("user_name")
+        val USER_PHONE = stringPreferencesKey("user_phone")
+        val USER_IDENTIFIER = stringPreferencesKey("user_identifier")
         val BACKEND_MODE = stringPreferencesKey("backend_mode")
         val BACKEND_URL = stringPreferencesKey("backend_url")
         val JWT_TOKEN = stringPreferencesKey("jwt_token")
@@ -53,8 +62,12 @@ class AppPreferences(private val context: Context) {
             voiceGender = VoiceGender.entries.firstOrNull { it.code == p[Keys.VOICE_GENDER] } ?: VoiceGender.DEFAULT,
             loggedInUserId = p[Keys.USER_ID] ?: 0L,
             activeShopId = p[Keys.SHOP_ID] ?: 0L,
-            backendMode = if (p[Keys.BACKEND_MODE] == BackendMode.LIVE.key) BackendMode.LIVE else BackendMode.LOCAL,
-            backendBaseUrl = p[Keys.BACKEND_URL] ?: "",
+            userRole = p[Keys.USER_ROLE] ?: UserRole.SHOP_OWNER,
+            userName = p[Keys.USER_NAME] ?: "",
+            userPhone = p[Keys.USER_PHONE] ?: "",
+            userIdentifier = p[Keys.USER_IDENTIFIER] ?: "",
+            backendMode = BackendMode.LIVE,
+            backendBaseUrl = p[Keys.BACKEND_URL]?.takeIf { it.isNotBlank() } ?: "http://127.0.0.1:8000",
             jwtToken = p[Keys.JWT_TOKEN] ?: ""
         )
     }
@@ -74,11 +87,23 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { p -> p[Keys.VOICE_GENDER] = gender.code }
     }
 
-    suspend fun setSession(userId: Long, shopId: Long, jwtToken: String = "") {
+    suspend fun setSession(
+        userId: Long,
+        shopId: Long,
+        role: String = UserRole.SHOP_OWNER,
+        userName: String = "",
+        userPhone: String = "",
+        identifier: String = "",
+        jwtToken: String = ""
+    ) {
         context.dataStore.edit { p ->
             p[Keys.USER_ID] = userId
             p[Keys.SHOP_ID] = shopId
-            if (jwtToken.isNotBlank()) p[Keys.JWT_TOKEN] = jwtToken
+            p[Keys.USER_ROLE] = role
+            p[Keys.USER_NAME] = userName
+            p[Keys.USER_PHONE] = userPhone
+            p[Keys.USER_IDENTIFIER] = identifier
+            p[Keys.JWT_TOKEN] = jwtToken
         }
     }
 
@@ -86,6 +111,10 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { p ->
             p[Keys.USER_ID] = 0L
             p[Keys.SHOP_ID] = 0L
+            p[Keys.USER_ROLE] = UserRole.SHOP_OWNER
+            p[Keys.USER_NAME] = ""
+            p[Keys.USER_PHONE] = ""
+            p[Keys.USER_IDENTIFIER] = ""
             p[Keys.JWT_TOKEN] = ""
         }
     }

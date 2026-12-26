@@ -84,7 +84,6 @@ fun InventoryScreen(
     transactions: List<InventoryTransactionEntity>,
     openAddDialogInitially: Boolean = false,
     onAddDialogConsumed: () -> Unit = {},
-    onAddStarterCatalog: () -> Unit,
     onAddProduct: (name: String, category: String, price: Double, unit: String, qty: Double, threshold: Double, verified: Boolean) -> Unit,
     onUpdateProduct: (ProductEntity) -> Unit,
     onDeleteProduct: (ProductEntity) -> Unit,
@@ -181,8 +180,8 @@ fun InventoryScreen(
                             icon = Icons.Rounded.Inventory2,
                             title = stringResource(R.string.empty_inventory_title),
                             description = stringResource(R.string.empty_inventory_desc),
-                            actionText = if (products.isEmpty()) stringResource(R.string.starter_catalog_btn) else null,
-                            onAction = if (products.isEmpty()) onAddStarterCatalog else null
+                            actionText = stringResource(R.string.qa_add_product),
+                            onAction = { showAddDialog = true }
                         )
                     }
                 } else {

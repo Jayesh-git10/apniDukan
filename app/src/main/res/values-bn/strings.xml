@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">আপনার দোকান, আপনার AI সহকারী।</string>
     <string name="lang_picker_title">আপনার ভাষা বেছে নিন</string>
     <string name="lang_picker_subtitle">দোকানদার অ্যাপের জন্য পছন্দের ভাষা বেছে নিন। সেটিংসে যেকোনো সময় পরিবর্তন করতে পারবেন।</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">অর্ডার দেখুন</string>
     <string name="qa_voice_assistant">ভয়েস AI</string>
     <string name="recent_orders">সাম্প্রতিক অর্ডার</string>
-    <string name="starter_catalog_title">কিরানা পণ্য এক ক্লিকে</string>
-    <string name="starter_catalog_btn">স্টার্টার তালিকা যোগ করুন</string>
     <string name="inventory_title">স্টক তালিকা</string>
     <string name="search_products">পণ্য খুঁজুন…</string>
     <string name="stock_verified">যাচাইকৃত</string>

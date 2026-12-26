@@ -61,8 +61,10 @@ import java.util.Locale
 @Composable
 fun OrdersScreen(
     orders: List<OrderWithItems>,
+    canManageOrders: Boolean = true,
     onAccept: (Long) -> Unit,
     onReject: (Long) -> Unit,
+    onCancelCustomerOrder: (Long) -> Unit = {},
     onAdvance: (OrderWithItems) -> Unit
 ) {
     var selectedStatus by remember { mutableStateOf("ALL") }
@@ -172,25 +174,41 @@ fun OrdersScreen(
                             Text("₹${formatMoney(o.totalAmount)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = SuccessGreen)
                         }
 
-                        if (o.status == OrderStatus.NEW || o.status == OrderStatus.PENDING_APPROVAL) {
-                            Spacer(Modifier.height(10.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (canManageOrders) {
+                            if (o.status == OrderStatus.PENDING_CUSTOMER_CONFIRMATION) {
+                                Spacer(Modifier.height(10.dp))
                                 SecondaryWarmButton(
-                                    text = stringResource(R.string.btn_reject),
+                                    text = stringResource(R.string.btn_cancel_order),
                                     onClick = { onReject(o.id) },
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.fillMaxWidth()
                                 )
+                            } else if (o.status == OrderStatus.NEW || o.status == OrderStatus.PENDING_APPROVAL) {
+                                Spacer(Modifier.height(10.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    SecondaryWarmButton(
+                                        text = stringResource(R.string.btn_reject),
+                                        onClick = { onReject(o.id) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    PrimaryYellowButton(
+                                        text = stringResource(R.string.btn_accept),
+                                        onClick = { onAccept(o.id) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            } else if (OrderStatus.nextStatus(o.status, o.isHomeDelivery) != null) {
+                                Spacer(Modifier.height(10.dp))
                                 PrimaryYellowButton(
-                                    text = stringResource(R.string.btn_accept),
-                                    onClick = { onAccept(o.id) },
-                                    modifier = Modifier.weight(1f)
+                                    text = "${stringResource(R.string.advance_status)}: ${localizedOrderStatus(OrderStatus.nextStatus(o.status, o.isHomeDelivery)!!)}",
+                                    onClick = { onAdvance(ow) }
                                 )
                             }
-                        } else if (OrderStatus.nextStatus(o.status, o.isHomeDelivery) != null) {
+                        } else if (o.status in OrderStatus.customerCancellable) {
                             Spacer(Modifier.height(10.dp))
-                            PrimaryYellowButton(
-                                text = "${stringResource(R.string.advance_status)}: ${localizedOrderStatus(OrderStatus.nextStatus(o.status, o.isHomeDelivery)!!)}",
-                                onClick = { onAdvance(ow) }
+                            SecondaryWarmButton(
+                                text = stringResource(R.string.btn_cancel_order),
+                                onClick = { onCancelCustomerOrder(o.id) },
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                         if (o.status == OrderStatus.CANCELLED) {

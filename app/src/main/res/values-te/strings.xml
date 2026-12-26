@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">మీ దుకాణం, మీ AI సహాయకుడు.</string>
     <string name="lang_picker_title">మీ భాషను ఎంచుకోండి</string>
     <string name="lang_picker_subtitle">దుకాణదారుడి యాప్ కోసం మీ భాషను ఎంచుకోండి. సెట్టింగులలో ఎప్పుడైనా మార్చవచ్చు.</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ఆర్డర్లు చూడండి</string>
     <string name="qa_voice_assistant">AI వాయిస్</string>
     <string name="recent_orders">ఇటీవలి ఆర్డర్లు</string>
-    <string name="starter_catalog_title">కిరాణా జాబితా ఒక క్లిక్‌లో</string>
-    <string name="starter_catalog_btn">స్టార్టర్ జాబితా జోడించు</string>
     <string name="inventory_title">ఇన్వెంటరీ / స్టాక్</string>
     <string name="search_products">వస్తువులు వెతకండి…</string>
     <string name="stock_verified">ధృవీకరించబడింది</string>

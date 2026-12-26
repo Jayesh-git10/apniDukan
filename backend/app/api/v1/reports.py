@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import AuthContext, get_current_auth
+from app.core.dependencies import AuthContext, require_shop_owner
 from app.database import get_db
 from app.models.models import Order, OrderStatus, Product
 
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/reports", tags=["reports"])
 @router.get("/summary")
 def sales_summary(
     days: int = Query(default=7, ge=1, le=365),
-    auth: AuthContext = Depends(get_current_auth),
+    auth: AuthContext = Depends(require_shop_owner),
     db: Session = Depends(get_db),
 ):
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)

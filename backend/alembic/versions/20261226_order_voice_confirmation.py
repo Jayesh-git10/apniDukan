@@ -5,7 +5,7 @@ from sqlalchemy import Column, String, inspect
 from app.database import Base
 from app.models import models  # noqa: F401 - register all SQLAlchemy models
 
-revision = "20261226_order_voice_confirmation"
+revision = "20261226_order_voice_confirm"
 down_revision = None
 branch_labels = None
 depends_on = None

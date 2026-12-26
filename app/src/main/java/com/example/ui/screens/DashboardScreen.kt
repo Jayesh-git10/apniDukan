@@ -77,7 +77,6 @@ fun DashboardScreen(
     uiLanguageCode: String,
     products: List<ProductEntity>,
     orders: List<OrderWithItems>,
-    onAddStarterCatalog: () -> Unit,
     onQuickAddProduct: () -> Unit,
     onQuickUpdateStock: () -> Unit,
     onQuickViewOrders: () -> Unit,
@@ -186,26 +185,27 @@ fun DashboardScreen(
             }
         }
 
-        // Optional Kirana Starter Catalog card (only when shop is empty!)
+        // Empty inventory state (strictly NO starter/demo products!)
         if (products.isEmpty()) {
             item {
                 WarmCard(containerColor = SoftYellowTint, borderColor = PrimaryYellow) {
                     Text(
-                        text = stringResource(R.string.starter_catalog_title),
+                        text = stringResource(R.string.empty_inventory_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = stringResource(R.string.starter_catalog_desc),
+                        text = stringResource(R.string.empty_inventory_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = SecondaryText
                     )
                     Spacer(Modifier.height(12.dp))
                     PrimaryYellowButton(
-                        text = stringResource(R.string.starter_catalog_btn),
-                        onClick = onAddStarterCatalog,
-                        modifier = Modifier.testTag("starter_catalog_button")
+                        text = stringResource(R.string.qa_add_product),
+                        icon = Icons.Rounded.AddBox,
+                        onClick = onQuickAddProduct,
+                        modifier = Modifier.testTag("empty_add_product_button")
                     )
                 }
             }
@@ -425,6 +425,7 @@ private fun QuickActionTile(
 
 @Composable
 fun localizedOrderStatus(status: String): String = when (status) {
+    OrderStatus.PENDING_CUSTOMER_CONFIRMATION -> stringResource(R.string.status_pending_confirmation)
     OrderStatus.NEW -> stringResource(R.string.status_new)
     OrderStatus.PENDING_APPROVAL -> stringResource(R.string.status_pending_approval)
     OrderStatus.ACCEPTED -> stringResource(R.string.status_accepted)

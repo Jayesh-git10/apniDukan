@@ -65,10 +65,6 @@
     <string name="qa_voice_assistant">Voice AI</string>
     <string name="recent_orders">Haal ke Orders</string>
     <string name="low_stock_alerts">Kam Stock Alert</string>
-    <string name="starter_catalog_title">Kirana Essentials Ek Click Mein</string>
-    <string name="starter_catalog_desc">Abhi aapki dukaan khali hai. Aata, Tel, Chawal, Dal, Maggi aur Parle-G ek tap mein jodein.</string>
-    <string name="starter_catalog_btn">Starter Catalog Jodein</string>
-    <string name="starter_catalog_added">Kirana starter items jud gaye!</string>
     <string name="shop_open_badge">Khuli Hai</string>
 
     <string name="inventory_title">Inventory / Stock</string>
@@ -86,8 +82,8 @@
     <string name="stock_estimated">Andazit</string>
     <string name="mark_verified">Physical Check Ho Gaya</string>
     <string name="audit_log_title">Stock Badlav Itihaas</string>
-    <string name="empty_inventory_title">Abhi Koi Samaan Nahi Hai</string>
-    <string name="empty_inventory_desc">Manual product jodein, Voice AI se bolein, ya starter list load karein.</string>
+    <string name="empty_inventory_title">Inventory Khali Hai</string>
+    <string name="empty_inventory_desc">Aapki inventory khali hai. Shuru karne ke liye apna pehla product jodein.</string>
 
     <string name="voice_title">AI Voice Assistant</string>
     <string name="mode_shopkeeper">Dukandar Mode</string>
@@ -96,7 +92,7 @@
     <string name="listening_label">Sun raha hoon…</string>
     <string name="thinking_label">AI soch raha hai…</string>
     <string name="speaking_label">Bol raha hoon…</string>
-    <string name="type_command_hint">Ya Hindi/Hinglish mein type karein (jaise: 10 kilo aata aaya hai)</string>
+    <string name="type_command_hint">Ya Hindi/Hinglish mein apna message type karein…</string>
     <string name="send_btn">Bhejein</string>
     <string name="mic_permission_needed">Voice input ke liye microphone permission zaroori hai.</string>
     <string name="grant_permission">Mic Permission Dein</string>
@@ -153,4 +149,52 @@
     <string name="awaiting_config">Backend Keys Baki Hain</string>
     <string name="ready_via_sarvam">FastAPI ke zariye (Sarvam 105B)</string>
     <string name="shop_profile_section">Dukaan Profile</string>
+
+    <string name="auth_role_label">Account Role</string>
+    <string name="role_shop_owner">Dukaan Malik</string>
+    <string name="role_customer">Grahak (Customer)</string>
+    <string name="customer_setup_title">Customer Details</string>
+    <string name="customer_name_label">Aapka Naam</string>
+    <string name="select_shop_label">Dukaan Chunein</string>
+    <string name="no_shop_for_customer_hint">Is phone par abhi koi dukaan register nahi hai. Pehle Dukaan Malik account banayein.</string>
+    <string name="nav_shop">Dukaan</string>
+    <string name="nav_my_orders">Mere Orders</string>
+    <string name="customer_voice_order_cta">Voice AI se Order Karein</string>
+    <string name="customer_catalog_empty_title">Abhi koi product nahi</string>
+    <string name="customer_catalog_empty_desc">Dukaan ne abhi koi products add nahi kiye hain.</string>
+    <string name="in_stock_label">Available</string>
+    <string name="out_of_stock_label">Out of Stock</string>
+    <string name="assistant_speaking_barge_in">Bol raha hai… beech mein bol kar rok sakte hain</string>
+    <string name="stop_speaking_btn">Rokein</string>
+    <string name="auth_pick_role_title">Apna Role Chunein</string>
+    <string name="auth_pick_role_subtitle">Dukaan manage karne ke liye Shop Owner ya order karne ke liye Customer chunein.</string>
+    <string name="role_shop_owner_desc">Inventory, daam, orders, reports aur shop settings manage karein</string>
+    <string name="role_customer_desc">Products dekhein, voice ya cart se order karein aur track karein</string>
+    <string name="auth_owner_login_title">Shop Owner Login</string>
+    <string name="auth_owner_register_title">Apni Dukaan Register Karein</string>
+    <string name="auth_customer_login_title">Customer Login</string>
+    <string name="auth_customer_register_title">Customer Account Banayein</string>
+    <string name="auth_customer_login_btn">Customer Login Karein</string>
+    <string name="auth_customer_register_btn">Customer Account Banayein</string>
+    <string name="auth_switch_role">Role Badlein</string>
+    <string name="server_url_btn">Server URL</string>
+    <string name="server_url_dialog_title">FastAPI Backend URL</string>
+    <string name="server_url_dialog_hint">adb reverse ke saath http://127.0.0.1:8000 ya apna HTTPS tunnel URL dalein.</string>
+    <string name="refresh_shops_btn">Shops Refresh Karein</string>
+    <string name="status_pending_confirmation">Call Confirm Baki</string>
+    <string name="btn_cancel_order">Order Cancel Karein</string>
+    <string name="cart_title">Aapka Cart</string>
+    <string name="cart_add_btn">Add</string>
+    <string name="cart_checkout_btn">Order Review &amp; Place</string>
+    <string name="cart_confirm_order_btn">Confirm &amp; Order Karein</string>
+    <string name="cart_empty_hint">Order karne ke liye catalog se products add karein.</string>
+    <string name="cart_total_label">Total Bill</string>
+    <string name="delivery_address_label">Delivery Address</string>
+    <string name="pickup_time_label">Pickup Time (HH:MM)</string>
+    <string name="voice_empty_inventory_hint">Inventory khali hai. Voice se order ya stock update se pehle product jodein.</string>
+    <string name="account_info_title">Account Details</string>
+    <string name="linked_shop_label">Linked Shop</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="auth_server_connected">ApniDukan backend se connect ho gaya</string>
+    <string name="auth_no_shops_yet">Server par abhi koi dukaan nahi hai. Pehle Shop Owner ko register karne ko kahein.</string>
 </resources>

@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">നിങ്ങളുടെ കട, നിങ്ങളുടെ AI സഹായി.</string>
     <string name="lang_picker_title">നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക</string>
     <string name="lang_picker_subtitle">കടയുടമ ആപ്പിനായുള്ള ഭാഷ തിരഞ്ഞെടുക്കുക. സെറ്റിംഗ്സിൽ എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ഓർഡറുകൾ കാണുക</string>
     <string name="qa_voice_assistant">AI ശബ്ദം</string>
     <string name="recent_orders">പുതിയ ഓർഡറുകൾ</string>
-    <string name="starter_catalog_title">പലചരക്ക് ലിസ്റ്റ് ഒറ്റ ക്ലിക്കിൽ</string>
-    <string name="starter_catalog_btn">സ്റ്റാർട്ടർ ലിസ്റ്റ് ചേർക്കുക</string>
     <string name="inventory_title">സ്റ്റോക്ക്</string>
     <string name="search_products">ഉൽപ്പന്നം തിരയുക…</string>
     <string name="stock_verified">പരിശോധിച്ചത്</string>

@@ -44,6 +44,12 @@ interface ApniDukanDao {
     @Query("SELECT * FROM shops WHERE id = :shopId LIMIT 1")
     suspend fun getShopById(shopId: Long): ShopEntity?
 
+    @Query("SELECT * FROM shops ORDER BY id ASC LIMIT 1")
+    suspend fun getFirstShop(): ShopEntity?
+
+    @Query("SELECT * FROM shops ORDER BY id ASC")
+    fun observeAllShops(): Flow<List<ShopEntity>>
+
     // Products
     @Query("SELECT * FROM products WHERE shopId = :shopId ORDER BY name ASC")
     fun observeProducts(shopId: Long): Flow<List<ProductEntity>>

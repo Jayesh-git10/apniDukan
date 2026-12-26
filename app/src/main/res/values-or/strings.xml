@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">ଆପଣଙ୍କ ଦୋକାନ, ଆପଣଙ୍କ AI ସହାୟକ।</string>
     <string name="lang_picker_title">ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ</string>
     <string name="lang_picker_subtitle">ଦୋକାନୀ ଆପ୍ ପାଇଁ ପସନ୍ଦର ଭାଷା ବାଛନ୍ତୁ। ସେଟିଂସରେ ଯେକୌଣସି ସମୟରେ ବଦଳାଇପାରିବେ।</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ଅର୍ଡର୍ ଦେଖନ୍ତୁ</string>
     <string name="qa_voice_assistant">AI ସ୍ୱର</string>
     <string name="recent_orders">ସାମ୍ପ୍ରତିକ ଅର୍ଡର୍</string>
-    <string name="starter_catalog_title">କିରାନା ତାଲିକା ଗୋଟିଏ କ୍ଲିକରେ</string>
-    <string name="starter_catalog_btn">ଷ୍ଟାର୍ଟର୍ ତାଲିକା ଯୋଡ଼ନ୍ତୁ</string>
     <string name="inventory_title">ଷ୍ଟକ୍</string>
     <string name="search_products">ସାମଗ୍ରୀ ଖୋଜନ୍ତୁ…</string>
     <string name="stock_verified">ଯାଞ୍ଚ କରାଯାଇଛି</string>

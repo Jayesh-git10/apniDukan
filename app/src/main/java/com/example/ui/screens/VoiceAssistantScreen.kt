@@ -70,6 +70,7 @@ import coil.compose.AsyncImage
 import com.example.R
 import com.example.core.locale.LanguageRegistry
 import com.example.data.ai.SpeechStatus
+import com.example.data.local.ProductEntity
 import com.example.data.local.ShopEntity
 import com.example.data.repository.formatMoney
 import com.example.data.repository.formatQty
@@ -94,13 +95,18 @@ import com.example.ui.theme.WarningContainer
 @Composable
 fun VoiceAssistantScreen(
     shop: ShopEntity?,
+    products: List<ProductEntity> = emptyList(),
     conversationLanguageCode: String,
     voiceState: VoiceUiState,
     speechStatus: SpeechStatus,
+    isShopOwner: Boolean = true,
+    defaultCustomerName: String = "",
+    defaultCustomerPhone: String = "",
     onModeChange: (String) -> Unit,
     onSelectConversationLanguage: (String) -> Unit,
     onStartListening: () -> Unit,
     onStopListening: () -> Unit,
+    onStopSpeaking: () -> Unit = {},
     onSendMessage: (String) -> Unit,
     onConfirmStockUpdate: () -> Unit,
     onDismissStockUpdate: () -> Unit,
@@ -141,29 +147,41 @@ fun VoiceAssistantScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Mode Switcher & Banner
+            // Mode Switcher & Banner (Customers are locked to CUSTOMER mode via RBAC)
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = voiceState.mode == "SHOPKEEPER",
-                        onClick = { onModeChange("SHOPKEEPER") },
-                        label = { Text(stringResource(R.string.mode_shopkeeper), fontWeight = FontWeight.SemiBold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PrimaryYellow,
-                            selectedLabelColor = PrimaryText
-                        ),
-                        modifier = Modifier.testTag("voice_mode_shopkeeper")
-                    )
-                    FilterChip(
-                        selected = voiceState.mode == "CUSTOMER",
-                        onClick = { onModeChange("CUSTOMER") },
-                        label = { Text(stringResource(R.string.mode_customer), fontWeight = FontWeight.SemiBold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PrimaryYellow,
-                            selectedLabelColor = PrimaryText
-                        ),
-                        modifier = Modifier.testTag("voice_mode_customer")
-                    )
+                if (isShopOwner) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(
+                            selected = voiceState.mode == "SHOPKEEPER",
+                            onClick = { onModeChange("SHOPKEEPER") },
+                            label = { Text(stringResource(R.string.mode_shopkeeper), fontWeight = FontWeight.SemiBold) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = PrimaryYellow,
+                                selectedLabelColor = PrimaryText
+                            ),
+                            modifier = Modifier.testTag("voice_mode_shopkeeper")
+                        )
+                        FilterChip(
+                            selected = voiceState.mode == "CUSTOMER",
+                            onClick = { onModeChange("CUSTOMER") },
+                            label = { Text(stringResource(R.string.mode_customer), fontWeight = FontWeight.SemiBold) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = PrimaryYellow,
+                                selectedLabelColor = PrimaryText
+                            ),
+                            modifier = Modifier.testTag("voice_mode_customer")
+                        )
+                    }
+                } else {
+                    Surface(shape = RoundedCornerShape(50), color = SoftYellowTint) {
+                        Text(
+                            text = stringResource(R.string.mode_customer),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = PrimaryText,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                        )
+                    }
                 }
                 Spacer(Modifier.height(8.dp))
 
@@ -226,26 +244,44 @@ fun VoiceAssistantScreen(
                             .clip(RoundedCornerShape(18.dp))
                     )
                     Spacer(Modifier.height(10.dp))
-                    val suggestions = if (voiceState.mode == "SHOPKEEPER") {
-                        listOf("10 kilo aata aaya hai", "5 Maggi bik gayi", "Tel ka stock kitna hai?")
-                    } else {
-                        listOf("Mujhe 2 kilo aata aur 5 Maggi chahiye", "Basmati rice ka kya rate hai?", "Mera naam Rahul hai, phone 9876543210, pickup 6 baje")
-                    }
-                    suggestions.forEach { sample ->
-                        Surface(
-                            shape = RoundedCornerShape(14.dp),
-                            color = SoftYellowTint,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
-                                .clickable { onSendMessage(sample) }
-                        ) {
+                    if (products.isEmpty()) {
+                        WarmCard(containerColor = SoftYellowTint, borderColor = PrimaryYellow.copy(alpha = 0.5f), contentPadding = PaddingValues(12.dp)) {
                             Text(
-                                text = "\"$sample\"",
+                                text = if (isShopOwner) stringResource(R.string.voice_empty_inventory_hint)
+                                else stringResource(R.string.customer_catalog_empty_desc),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = PrimaryText,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                color = PrimaryText
                             )
+                        }
+                    } else {
+                        val firstProd = products.first()
+                        val suggestions = if (voiceState.mode == "SHOPKEEPER") {
+                            listOf(
+                                "${firstProd.name} ka stock kitna hai?",
+                                "5 ${firstProd.unit} ${firstProd.name} aaya hai"
+                            )
+                        } else {
+                            listOf(
+                                "${firstProd.name} ka kya rate hai?",
+                                "Mujhe 1 ${firstProd.unit} ${firstProd.name} chahiye"
+                            )
+                        }
+                        suggestions.forEach { sample ->
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = SoftYellowTint,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp)
+                                    .clickable { onSendMessage(sample) }
+                            ) {
+                                Text(
+                                    text = "\"$sample\"",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = PrimaryText,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                )
+                            }
                         }
                     }
                 }
@@ -278,8 +314,8 @@ fun VoiceAssistantScreen(
                 }
             }
 
-            // Proposed Stock Update Confirmation Card
-            voiceState.pendingStockUpdate?.let { pending ->
+            // Proposed Stock Update Confirmation Card (Shop Owner only)
+            if (isShopOwner) voiceState.pendingStockUpdate?.let { pending ->
                 item {
                     WarmCard(containerColor = SoftYellowTint, borderColor = PrimaryYellow) {
                         Text(stringResource(R.string.confirm_update_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -320,6 +356,8 @@ fun VoiceAssistantScreen(
                     OrderConfirmationCard(
                         shop = shop,
                         draft = draft,
+                        defaultCustomerName = defaultCustomerName,
+                        defaultCustomerPhone = defaultCustomerPhone,
                         onConfirm = onConfirmOrder,
                         onDismiss = onDismissOrder
                     )
@@ -391,6 +429,25 @@ fun VoiceAssistantScreen(
                         )
                     }
                 }
+                if (speechStatus.isSpeaking) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.assistant_speaking_barge_in),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = SuccessGreen,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        SecondaryWarmButton(
+                            text = stringResource(R.string.stop_speaking_btn),
+                            onClick = onStopSpeaking
+                        )
+                    }
+                }
                 if (speechStatus.isListening && speechStatus.partialText.isNotBlank()) {
                     Text(
                         text = speechStatus.partialText,
@@ -432,10 +489,13 @@ fun VoiceAssistantScreen(
                             .clickable {
                                 if (speechStatus.isListening) {
                                     onStopListening()
-                                } else if (hasMicPermission) {
-                                    onStartListening()
                                 } else {
-                                    micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                    onStopSpeaking()
+                                    if (hasMicPermission) {
+                                        onStartListening()
+                                    } else {
+                                        micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                    }
                                 }
                             }
                             .testTag("voice_mic_button"),
@@ -458,11 +518,13 @@ fun VoiceAssistantScreen(
 private fun OrderConfirmationCard(
     shop: ShopEntity?,
     draft: com.example.data.ai.ProposedOrderDraft,
+    defaultCustomerName: String = "",
+    defaultCustomerPhone: String = "",
     onConfirm: (name: String, phone: String, isDelivery: Boolean, address: String, pickupTime: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var name by remember(draft) { mutableStateOf(draft.customerName) }
-    var phone by remember(draft) { mutableStateOf(draft.customerPhone) }
+    var name by remember(draft) { mutableStateOf(draft.customerName.ifBlank { defaultCustomerName }) }
+    var phone by remember(draft) { mutableStateOf(draft.customerPhone.ifBlank { defaultCustomerPhone }) }
     var isDelivery by remember(draft) { mutableStateOf(draft.isHomeDelivery && (shop?.homeDeliveryAvailable ?: true)) }
     var address by remember(draft) { mutableStateOf(draft.deliveryAddress) }
     var pickupTime by remember(draft) { mutableStateOf(draft.pickupTime.ifBlank { shop?.openingHour ?: "10:00" }) }

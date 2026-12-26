@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">আপোনাৰ দোকান, আপোনাৰ AI সহায়ক।</string>
     <string name="lang_picker_title">আপোনাৰ ভাষা বাছনি কৰক</string>
     <string name="lang_picker_subtitle">দোকানী এপৰ বাবে আপোনাৰ পছন্দৰ ভাষা বাছক। ছেটিংছত যিকোনো সময়তে সলাব পাৰিব।</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">অৰ্ডাৰ চাওক</string>
     <string name="qa_voice_assistant">AI কণ্ঠ</string>
     <string name="recent_orders">শেহতীয়া অৰ্ডাৰ</string>
-    <string name="starter_catalog_title">কিৰানা তালিকা এটা ক্লিকতে</string>
-    <string name="starter_catalog_btn">ষ্টাৰ্টাৰ তালিকা যোগ কৰক</string>
     <string name="inventory_title">ষ্টক</string>
     <string name="search_products">সামগ্ৰী বিচাৰক…</string>
     <string name="stock_verified">সত্যাপিত</string>

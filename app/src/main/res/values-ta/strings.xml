@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="tagline">உங்கள் கடை, உங்கள் AI உதவியாளர்.</string>
     <string name="lang_picker_title">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="lang_picker_subtitle">கடைக்காரர் செயலியின் மொழியைத் தேர்ந்தெடுக்கவும். அமைப்புகளில் எப்போதும் மாற்றலாம்.</string>
@@ -40,8 +40,6 @@
     <string name="qa_view_orders">ஆர்டர்கள் பார்</string>
     <string name="qa_voice_assistant">AI குரல்</string>
     <string name="recent_orders">சமீபத்திய ஆர்டர்கள்</string>
-    <string name="starter_catalog_title">மளிகை பட்டியல் ஒரே கிளிக்கில்</string>
-    <string name="starter_catalog_btn">தொடக்க பட்டியல் சேர்</string>
     <string name="inventory_title">சரக்கு இருப்பு</string>
     <string name="search_products">பொருட்களைத் தேடு…</string>
     <string name="stock_verified">சரிபார்க்கப்பட்டது</string>
